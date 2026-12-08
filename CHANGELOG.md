@@ -4,6 +4,7 @@
 
 ### Added
 - `setPageName(pageName)` to report the current screen name on both iOS and Android, restoring the API that was removed in 1.0.0 without a changelog entry. The name is attached to app state events, is kept across background and foreground, and each call requests one collection (app state plus device properties). Pass `null` or an empty string to clear it
+- Swift Package Manager support for React Native 0.87 and higher. The package now ships `Package.swift` at its root, so apps that use React Native's SwiftPM integration (`npx react-native spm add --deintegrate`) pick it up without a Podfile or extra steps. The Sift iOS SDK comes from the `sift-ios` package at the same version as the CocoaPods path (2.2.8), and the SDK privacy manifest is included. Tested on React Native 0.88.2; the integration is experimental in React Native. CocoaPods is unchanged and remains the default, and Expo apps should stay on CocoaPods for now
 
 ### Changed
 - Upgraded `sift-android` to version `1.4.0`, which adds the manual screen name API that `setPageName` now uses on Android, so clearing the name behaves the same on both platforms.
